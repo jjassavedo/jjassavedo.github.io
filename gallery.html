@@ -1,102 +1,155 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151515">
-<title>Visual Archive — Assavedo Jeffrey</title>
-<meta name="description" content="A visual archive of selected brand work by Assavedo Jeffrey.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=theme-undone-20261112">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080605">
+  <title>Gallery — Assavedo Jeffrey</title>
+  <meta name="description" content="Images from brand projects by Assavedo Jeffrey">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&amp;family=Poppins:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body id="top" class="archive-page">
-<header class="site-nav is-solid">
-  <div class="wrap nav-inner">
-    <a class="logo" href="index.html">Assavedo Jeffrey</a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html#about">About</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="room" aria-hidden="true"><i></i><i></i><canvas></canvas></div>
+
+  <header class="bar">
+    <a class="name glass dim" href="index.html">Assavedo Jeffrey</a>
+    <nav class="dock glass dim" aria-label="Main navigation">
+      <span class="blob" aria-hidden="true"></span>
       <a href="index.html#brands">Brands</a>
-      <a href="gallery.html?v=everpages-20261112" aria-current="page">Gallery</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
       <a href="graphic-design.html">Graphic Design</a>
+      <a href="index.html#about">About</a>
       <a href="harmatan.html">HARMATAN</a>
       <a href="index.html#contact">Contact</a>
     </nav>
-  </div>
-</header>
-<main>
-  <section class="archive-hero wrap" aria-label="Featured brand work">
-    <img class="archive-hero-image" src="images/tropibite-38.JPG" alt="TropiBite selected visual">
-    <div class="archive-hero-top"><span>Selected work / 2026</span><span class="archive-hero-count" aria-live="polite">01 <i>/</i> 06</span></div>
-    <button class="archive-hero-control archive-hero-prev" type="button" aria-label="Previous featured brand"><span aria-hidden="true">←</span></button>
-    <button class="archive-hero-control archive-hero-next" type="button" aria-label="Next featured brand"><span aria-hidden="true">→</span></button>
-    <div class="archive-hero-caption" aria-live="polite">
-      <p class="eyebrow">Brand archive</p>
-      <h1>TropiBite</h1>
-    </div>
-    <div class="archive-hero-dots" role="group" aria-label="Choose a featured brand">
-      <button type="button" aria-label="Show TropiBite" aria-current="true"></button>
-      <button type="button" aria-label="Show Buzz and Bloom"></button>
-      <button type="button" aria-label="Show Grey with the Sign"></button>
-      <button type="button" aria-label="Show Everpages"></button>
-      <button type="button" aria-label="Show CASESTODY"></button>
-      <button type="button" aria-label="Show Greysole"></button>
-    </div>
-  </section>
+    <button class="menu-button glass dim" type="button">Menu</button>
+  </header>
+  <dialog class="sheet" aria-label="Menu">
+    <button class="pill glass" type="button">Close</button>
+    <nav>
+      <a href="index.html#brands">Brands</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="graphic-design.html">Graphic Design</a>
+      <a href="index.html#about">About</a>
+      <a href="harmatan.html">HARMATAN</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </dialog>
 
-  <section class="archive-brands wrap" aria-labelledby="archive-brands-title">
-    <div class="archive-section-head">
-      <div><p class="eyebrow">Browse the work</p><h2 id="archive-brands-title">Choose a brand.</h2></div>
-      <p>Open a collection to explore its images.</p>
-    </div>
-    <div class="archive-brand-grid">
-      <button class="archive-brand-card" type="button" data-archive-brand="tropibite" aria-controls="archive-results" aria-expanded="false">
-        <span class="archive-brand-image"><img src="images/tropibite-38.JPG" alt="" loading="lazy"><span class="archive-brand-arrow" aria-hidden="true">↗</span></span>
-        <span class="archive-brand-meta"><span class="archive-brand-number">01</span><strong>TropiBite</strong><span class="archive-brand-count">View collection</span></span>
-      </button>
-      <button class="archive-brand-card" type="button" data-archive-brand="buzzbloom" aria-controls="archive-results" aria-expanded="false">
-        <span class="archive-brand-image"><img src="images/buzzbloom-18.jpg" alt="" loading="lazy"><span class="archive-brand-arrow" aria-hidden="true">↗</span></span>
-        <span class="archive-brand-meta"><span class="archive-brand-number">02</span><strong>Buzz &amp; Bloom</strong><span class="archive-brand-count">View collection</span></span>
-      </button>
-      <button class="archive-brand-card" type="button" data-archive-brand="greywiththesign" aria-controls="archive-results" aria-expanded="false">
-        <span class="archive-brand-image"><img src="images/greywiththesign-3.jpg" alt="" loading="lazy"><span class="archive-brand-arrow" aria-hidden="true">↗</span></span>
-        <span class="archive-brand-meta"><span class="archive-brand-number">03</span><strong>Grey with the Sign</strong><span class="archive-brand-count">View collection</span></span>
-      </button>
-      <button class="archive-brand-card" type="button" data-archive-brand="everpage" aria-controls="archive-results" aria-expanded="false">
-        <span class="archive-brand-image archive-brand-image-everpages"><img src="images/Everpage-1.jpg" alt="" loading="lazy"><span class="archive-brand-arrow" aria-hidden="true">↗</span></span>
-        <span class="archive-brand-meta"><span class="archive-brand-number">04</span><strong>Everpages</strong><span class="archive-brand-count">View collection</span></span>
-      </button>
-      <button class="archive-brand-card" type="button" data-archive-brand="casestody" aria-controls="archive-results" aria-expanded="false">
-        <span class="archive-brand-image"><img src="images/casestody-1.jpg" alt="" loading="lazy"><span class="archive-brand-arrow" aria-hidden="true">↗</span></span>
-        <span class="archive-brand-meta"><span class="archive-brand-number">05</span><strong>CASESTODY</strong><span class="archive-brand-count">View collection</span></span>
-      </button>
-      <button class="archive-brand-card" type="button" data-archive-brand="greysole" aria-controls="archive-results" aria-expanded="false">
-        <span class="archive-brand-image archive-brand-image-logo"><img src="images/greysole-4.png" alt="" loading="lazy"><span class="archive-brand-arrow" aria-hidden="true">↗</span></span>
-        <span class="archive-brand-meta"><span class="archive-brand-number">06</span><strong>Greysole</strong><span class="archive-brand-count">View collection</span></span>
-      </button>
-    </div>
-  </section>
+  <main id="main">
+    <section class="top g">
+      <h1>Choose <em>a brand.</em></h1>
+      <p class="lead">Pick a name to jump to its images. Open any image to see it larger.</p>
+    </section>
+    <nav class="picker glass dim" aria-label="Brands in this gallery">
+      <a href="#tropibite">TropiBite</a>
+      <a href="#buzzbloom">Buzz &amp; Bloom</a>
+      <a href="#greywiththesign">Grey with the Sign</a>
+      <a href="#everpages">Everpages</a>
+      <a href="#casestody">CASESTODY</a>
+      <a href="#greysole">Greysole</a>
+    </nav>
+    <section class="collection" id="tropibite">
+      <h2>TropiBite</h2>
+      <div class="cols" data-prefix="tropibite-" data-label="TropiBite selected work">
+        <button class="piece" type="button" data-stem="tropibite-3"><img src="images/web/tropibite-3.webp" width="1200" height="1500" alt="TropiBite selected work 1" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-4"><img src="images/web/tropibite-4.webp" width="1200" height="1500" alt="TropiBite selected work 2" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-10"><img src="images/web/tropibite-10.webp" width="1200" height="1500" alt="TropiBite selected work 3" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-13"><img src="images/web/tropibite-13.webp" width="1125" height="1500" alt="TropiBite selected work 4" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-19"><img src="images/web/tropibite-19.webp" width="1200" height="1500" alt="TropiBite selected work 5" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-20"><img src="images/web/tropibite-20.webp" width="1200" height="1500" alt="TropiBite selected work 6" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-23"><img src="images/web/tropibite-23.webp" width="1200" height="1500" alt="TropiBite selected work 7" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-24"><img src="images/web/tropibite-24.webp" width="1202" height="1500" alt="TropiBite selected work 8" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-25"><img src="images/web/tropibite-25.webp" width="1125" height="1500" alt="TropiBite selected work 9" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-26"><img src="images/web/tropibite-26.webp" width="1125" height="1500" alt="TropiBite selected work 10" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-27"><img src="images/web/tropibite-27.webp" width="1125" height="1500" alt="TropiBite selected work 11" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-28"><img src="images/web/tropibite-28.webp" width="1125" height="1500" alt="TropiBite selected work 12" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-29"><img src="images/web/tropibite-29.webp" width="1125" height="1500" alt="TropiBite selected work 13" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-30"><img src="images/web/tropibite-30.webp" width="1125" height="1500" alt="TropiBite selected work 14" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-31"><img src="images/web/tropibite-31.webp" width="1125" height="1500" alt="TropiBite selected work 15" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-32"><img src="images/web/tropibite-32.webp" width="1125" height="1500" alt="TropiBite selected work 16" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-33"><img src="images/web/tropibite-33.webp" width="1125" height="1500" alt="TropiBite selected work 17" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-34"><img src="images/web/tropibite-34.webp" width="1125" height="1500" alt="TropiBite selected work 18" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-35"><img src="images/web/tropibite-35.webp" width="1125" height="1500" alt="TropiBite selected work 19" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-36"><img src="images/web/tropibite-36.webp" width="1125" height="1500" alt="TropiBite selected work 20" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-37"><img src="images/web/tropibite-37.webp" width="1125" height="1500" alt="TropiBite selected work 21" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="tropibite-38"><img src="images/web/tropibite-38.webp" width="1125" height="1500" alt="TropiBite selected work 22" loading="lazy"></button>
+      </div>
+    </section>
 
-  <section class="archive-results wrap" id="archive-results" hidden aria-live="polite" aria-labelledby="archive-results-title">
-    <div class="archive-results-head">
-      <button class="archive-back" type="button"><span aria-hidden="true">←</span> All brands</button>
-      <p class="eyebrow">Image collection</p>
-      <h2 id="archive-results-title"></h2>
-      <p class="archive-results-copy">Selected visuals from this project.</p>
-    </div>
-    <div class="archive-image-grid"></div>
-  </section>
-</main>
-<footer class="site-footer"><div class="wrap"><a class="logo" href="index.html">AJ<span>—</span></a><span>© Assavedo Jeffrey</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑︎</a></div></footer>
+    <section class="collection" id="buzzbloom">
+      <h2>Buzz &amp; Bloom</h2>
+      <div class="cols" data-prefix="buzzbloom-" data-label="Buzz & Bloom selected work">
+        <button class="piece" type="button" data-stem="buzzbloom-1"><img src="images/web/buzzbloom-1.webp" width="1200" height="1500" alt="Buzz &amp; Bloom selected work 1" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-2"><img src="images/web/buzzbloom-2.webp" width="1200" height="1500" alt="Buzz &amp; Bloom selected work 2" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-5"><img src="images/web/buzzbloom-5.webp" width="1200" height="1500" alt="Buzz &amp; Bloom selected work 3" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-6"><img src="images/web/buzzbloom-6.webp" width="1200" height="1500" alt="Buzz &amp; Bloom selected work 4" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-7"><img src="images/web/buzzbloom-7.webp" width="1200" height="1500" alt="Buzz &amp; Bloom selected work 5" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-10"><img src="images/web/buzzbloom-10.webp" width="1200" height="1500" alt="Buzz &amp; Bloom selected work 6" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-11"><img src="images/web/buzzbloom-11.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 7" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-12"><img src="images/web/buzzbloom-12.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 8" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-14"><img src="images/web/buzzbloom-14.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 9" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-15"><img src="images/web/buzzbloom-15.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 10" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-16"><img src="images/web/buzzbloom-16.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 11" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-17"><img src="images/web/buzzbloom-17.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 12" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-18"><img src="images/web/buzzbloom-18.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 13" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-19"><img src="images/web/buzzbloom-19.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 14" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="buzzbloom-21"><img src="images/web/buzzbloom-21.webp" width="1125" height="1500" alt="Buzz &amp; Bloom selected work 15" loading="lazy"></button>
+      </div>
+    </section>
 
-<dialog class="archive-lightbox" aria-label="Image preview">
-  <button class="archive-lightbox-close" type="button" aria-label="Close image preview">×</button>
-  <button class="archive-lightbox-prev" type="button" aria-label="Previous image">←</button>
-  <img src="" alt="">
-  <button class="archive-lightbox-next" type="button" aria-label="Next image">→</button>
-  <p class="archive-lightbox-count" aria-live="polite"></p>
-</dialog>
-<script src="site.js?v=-20261112" defer></script>
+    <section class="collection" id="greywiththesign">
+      <h2>Grey with the Sign</h2>
+      <div class="cols" data-prefix="greywiththesign-" data-label="Grey with the Sign selected work">
+        <button class="piece" type="button" data-stem="greywiththesign-1"><img src="images/web/greywiththesign-1.webp" width="1170" height="1354" alt="Grey with the Sign selected work 1" loading="lazy"><span class="tag glass dim">61.9K views</span></button>
+        <button class="piece" type="button" data-stem="greywiththesign-2"><img src="images/web/greywiththesign-2.webp" width="1170" height="1392" alt="Grey with the Sign selected work 2" loading="lazy"><span class="tag glass dim">79.5K views</span></button>
+        <button class="piece" type="button" data-stem="greywiththesign-3"><img src="images/web/greywiththesign-3.webp" width="1170" height="1424" alt="Grey with the Sign selected work 3" loading="lazy"><span class="tag glass dim">359K views</span></button>
+        <button class="piece" type="button" data-stem="greywiththesign-4"><img src="images/web/greywiththesign-4.webp" width="1125" height="1500" alt="Grey with the Sign selected work 4" loading="lazy"><span class="tag glass dim">96.7K views</span></button>
+      </div>
+    </section>
+
+    <section class="collection" id="everpages">
+      <h2>Everpages</h2>
+      <div class="cols" data-prefix="everpage-" data-label="Everpages selected work">
+        <button class="piece" type="button" data-stem="everpage-1"><img src="images/web/everpage-1.webp" width="1200" height="1500" alt="Everpages selected work 1" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="everpage-2"><img src="images/web/everpage-2.webp" width="1200" height="1500" alt="Everpages selected work 2" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="everpage-3"><img src="images/web/everpage-3.webp" width="1200" height="1500" alt="Everpages selected work 3" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="everpage-4"><img src="images/web/everpage-4.webp" width="1200" height="1500" alt="Everpages selected work 4" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="everpage-5"><img src="images/web/everpage-5.webp" width="1200" height="1500" alt="Everpages selected work 5" loading="lazy"></button>
+      </div>
+    </section>
+
+    <section class="collection" id="casestody">
+      <h2>CASESTODY</h2>
+      <div class="cols" data-prefix="casestody-" data-label="CASESTODY selected work">
+        <button class="piece" type="button" data-stem="casestody-1"><img src="images/web/casestody-1.webp" width="1170" height="1450" alt="CASESTODY selected work 1" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="casestody-2"><img src="images/web/casestody-2.webp" width="1500" height="1500" alt="CASESTODY selected work 2" loading="lazy"></button>
+      </div>
+    </section>
+
+    <section class="collection" id="greysole">
+      <h2>Greysole</h2>
+      <div class="cols" data-prefix="greysole-" data-label="Greysole selected work">
+        <button class="piece" type="button" data-stem="greysole-4"><img src="images/web/greysole-4.webp" width="1500" height="1500" alt="Greysole selected work 1" loading="lazy"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><span>© Assavedo Jeffrey</span><a href="#top">Back to top</a></footer>
+  <dialog class="viewer" aria-label="Full-size image">
+    <img src="data:," alt="">
+    <div class="controls glass dim">
+      <button type="button" data-step="-1">Previous</button>
+      <output></output>
+      <button type="button" data-step="1">Next</button>
+      <button type="button">Close</button>
+    </div>
+  </dialog>
+  <script src="script.js?v=1" defer></script>
 </body>
 </html>
