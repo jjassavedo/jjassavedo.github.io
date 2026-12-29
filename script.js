@@ -67,7 +67,7 @@
     const box = { x: 0, y: 0, width: w, height: h };
     const filter = make('filter', { id, ...box, filterUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, defs);
     make('feImage', { ...box, href: lensMap(w, h, radii, bezel), preserveAspectRatio: 'none', result: 'map' }, filter);
-    make('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: lens ? 110 : 74, xChannelSelector: 'R', yChannelSelector: 'G' }, filter);
+    make('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: lens ? 78 : 74, xChannelSelector: 'R', yChannelSelector: 'G' }, filter);
     el.style.backdropFilter = lens ? `url(#${id})` : `blur(5px) url(#${id}) saturate(165%)`;
   }
   if (canRefract) {
@@ -127,7 +127,7 @@
 
   /* ---------- Pointer light on glass and skills, tilt on cards, magnetic pills ---------- */
   if (mouse) {
-    all('.glass, .skills').forEach(el => el.addEventListener('pointermove', event => {
+    all('.glass').forEach(el => el.addEventListener('pointermove', event => {
       const box = el.getBoundingClientRect();
       el.style.setProperty('--mx', event.clientX - box.left + 'px');
       el.style.setProperty('--my', event.clientY - box.top + 'px');
@@ -161,7 +161,7 @@
       vx = (vx + (tx - x) * .07) * .76; vy = (vy + (ty - y) * .07) * .76;
       x += vx; y += vy;
       const speed = Math.min(.22, Math.hypot(vx, vy) / 130), angle = Math.atan2(vy, vx);
-      lens.style.transform = `translate(${x - 95}px, ${y - 95}px) rotate(${angle}rad) scale(${1 + speed}, ${1 - speed}) rotate(${-angle}rad)`;
+      lens.style.transform = `translate(${x - lens.offsetWidth / 2}px, ${y - lens.offsetHeight / 2}px) rotate(${angle}rad) scale(${1 + speed}, ${1 - speed}) rotate(${-angle}rad)`;
       moving = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(vx) + Math.abs(vy) > .2;
       if (moving) requestAnimationFrame(step);
     };
@@ -177,21 +177,54 @@
 
   /* ---------- Navigation ---------- */
   const dock = document.querySelector('.dock');
-  const blob = dock.querySelector('.blob'), current = dock.querySelector('[aria-current]');
+  const blob = dock.querySelector('.blob');
+  let current = dock.querySelector('[aria-current]'), under = null;
   const point = link => {
     blob.style.opacity = link ? 1 : 0;
     if (!link) return;
     blob.style.width = link.offsetWidth + 'px';
     blob.style.transform = `translateX(${link.offsetLeft}px)`;
+    if (under && under !== link && !still) { // stretches like a drop while it travels
+      blob.animate([{ scale: '1 1' }, { scale: '1.22 .68' }, { scale: '.93 1.12' }, { scale: '1 1' }], { duration: 560, easing: 'ease-out' });
+    }
+    under = link;
   };
+  all('a', dock).forEach((link, n) => { // letters roll over on hover
+    const text = link.textContent, word = document.createElement('span');
+    word.setAttribute('aria-hidden', 'true');
+    [...text].forEach((letter, i) => {
+      const b = document.createElement('b');
+      b.textContent = b.dataset.l = letter; b.style.setProperty('--i', i); word.append(b);
+    });
+    link.setAttribute('aria-label', text); link.style.setProperty('--n', n); link.replaceChildren(word);
+  });
   all('a', dock).forEach(link => ['pointerenter', 'focus'].forEach(name => link.addEventListener(name, () => point(link))));
   dock.addEventListener('pointerleave', () => point(current));
   dock.addEventListener('focusout', event => { if (!dock.contains(event.relatedTarget)) point(current); });
   point(current); document.fonts?.ready.then(() => point(current));
 
+  // On the homepage the drop follows the section you are reading
+  const stops = [['#brands', 'Brands'], ['#design', 'Graphic Design'], ['#about', 'About'], ['#contact', 'Contact'], ['#home', '']];
+  if (document.querySelector('#home')) {
+    const reading = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const label = stops.find(stop => stop[0] === '#' + entry.target.id)[1];
+      current = all('a', dock).find(link => link.getAttribute('aria-label') === label);
+      if (!dock.matches(':hover')) point(current);
+    }), { rootMargin: '-45% 0px -50%' });
+    stops.forEach(stop => reading.observe(document.querySelector(stop[0])));
+  }
+
   const sheet = document.querySelector('.sheet');
+  all('a', sheet).forEach((link, n) => link.style.setProperty('--n', n));
+  const closeSheet = () => {
+    if (still) return sheet.close();
+    sheet.classList.add('closing');
+    setTimeout(() => { sheet.classList.remove('closing'); sheet.close(); }, 380);
+  };
   document.querySelector('.menu-button').addEventListener('click', () => sheet.showModal());
-  sheet.addEventListener('click', event => { if (event.target.closest('a, button')) sheet.close(); });
+  sheet.addEventListener('click', event => { if (event.target.closest('a, button')) closeSheet(); });
+  sheet.addEventListener('cancel', event => { event.preventDefault(); closeSheet(); });
 
   /* ---------- Scroll: rise, counters, parallax ---------- */
   const countUp = node => {
@@ -211,21 +244,15 @@
   all('.rise, .meter').forEach(el => seen.observe(el));
 
   const movers = all('[data-y], [data-x]');
-  const skills = document.querySelector('.skills');
   let queued = false;
   const scrolled = () => {
     queued = false;
     for (const el of movers) {
       const box = el.closest('section').getBoundingClientRect();
       if (box.bottom < -300 || box.top > innerHeight + 300) continue;
-      const travel = el.closest('.hero, .hmtn') ? -box.top : innerHeight / 2 - (box.top + box.height / 2);
+      const travel = el.closest('.hero') ? -box.top : innerHeight / 2 - (box.top + box.height / 2);
       const scale = wide.matches ? 1 : .5;
       el.style.transform = `translate3d(${travel * (el.dataset.x || 0) * scale}px, ${travel * (el.dataset.y || 0) * scale}px, 0)`;
-    }
-    if (skills && !mouse) { // on touch screens the light sweeps as you scroll
-      const box = skills.getBoundingClientRect(), t = 1 - (box.top + box.height / 2) / innerHeight;
-      skills.style.setProperty('--my', box.height * t + 'px');
-      skills.style.setProperty('--mx', box.width * (.5 + .4 * Math.sin(t * 9)) + 'px');
     }
   };
   if (!still) {
@@ -233,31 +260,50 @@
     scrolled();
   }
 
-  /* ---------- Selected visuals strip: buttons, drag, gentle autoplay ---------- */
-  const track = document.querySelector('.track');
-  if (track) {
-    const move = direction => {
-      const end = track.scrollWidth - track.clientWidth;
-      let left = track.scrollLeft + direction * track.clientWidth * .55;
-      if (direction > 0 && track.scrollLeft > end - 10) left = 0;
-      if (direction < 0 && track.scrollLeft < 10) left = end;
-      track.scrollTo({ left, behavior: still ? 'auto' : 'smooth' });
-    };
-    all('[data-slide]').forEach(button => button.addEventListener('click', () => move(Number(button.dataset.slide))));
-    track.addEventListener('keydown', event => {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); }
+  /* ---------- Selected visuals: a ring that turns ---------- */
+  const ring = document.querySelector('.ring');
+  if (ring) {
+    const cards = all('figure', ring), total = cards.length;
+    let front = 0, from = null, dragged = false, busy = false, visible = false;
+    const lay = () => cards.forEach((card, index) => {
+      let d = (index - front) % total;
+      if (d > total / 2) d -= total; else if (d < -total / 2) d += total;
+      const far = Math.abs(d);
+      card.style.setProperty('--d', d); card.style.setProperty('--far', far);
+      card.style.zIndex = total - far; card.style.opacity = far > 3 ? 0 : 1;
+      card.setAttribute('aria-hidden', far > 0);
     });
-    let from = null, busy = false, visible = false;
-    if (mouse) {
-      track.addEventListener('pointerdown', event => { from = { x: event.clientX, left: track.scrollLeft }; track.classList.add('dragging'); track.setPointerCapture(event.pointerId); });
-      track.addEventListener('pointermove', event => { if (from) track.scrollLeft = from.left - (event.clientX - from.x) * 1.3; });
-      ['pointerup', 'pointercancel'].forEach(name => track.addEventListener(name, () => { from = null; track.classList.remove('dragging'); }));
-    }
-    const area = track.closest('section');
-    ['pointerenter', 'focusin', 'touchstart'].forEach(name => area.addEventListener(name, () => { busy = true; }, { passive: true }));
-    ['pointerleave', 'focusout'].forEach(name => area.addEventListener(name, event => { if (event.pointerType !== 'touch') busy = false; }));
-    new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; }).observe(track);
-    if (!still) setInterval(() => { if (!busy && visible) move(1); }, 4200);
+    const turn = step => { front = (front + step + total) % total; lay(); };
+    lay();
+    all('[data-turn]').forEach(button => button.addEventListener('click', () => turn(Number(button.dataset.turn))));
+    ring.addEventListener('keydown', event => { if (event.key === 'ArrowRight') turn(1); if (event.key === 'ArrowLeft') turn(-1); });
+    ring.addEventListener('pointerdown', event => { from = event.clientX; dragged = false; });
+    ring.addEventListener('pointermove', event => {
+      if (from === null || Math.abs(event.clientX - from) < 60) return;
+      turn(event.clientX < from ? 1 : -1); from = event.clientX; dragged = true;
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(name => ring.addEventListener(name, () => { from = null; }));
+    ring.addEventListener('click', event => { // a side piece comes to the front
+      const card = event.target.closest('figure');
+      if (card && !dragged) turn(Number(card.style.getPropertyValue('--d')));
+    });
+    const area = ring.closest('section');
+    ['pointerenter', 'focusin'].forEach(name => area.addEventListener(name, () => { busy = true; }));
+    ['pointerleave', 'focusout'].forEach(name => area.addEventListener(name, () => { busy = false; }));
+    new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; }).observe(ring);
+    if (!still) setInterval(() => { if (!busy && visible) turn(1); }, 3200);
+  }
+
+  /* ---------- Reels play in a glass window on the live site ---------- */
+  const player = document.querySelector('.player');
+  if (player && location.hostname.endsWith('github.io')) {
+    const frame = player.querySelector('iframe'), link = player.querySelector('a');
+    all('.reel').forEach(reel => reel.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault(); link.href = reel.href; frame.src = reel.href + 'embed/'; player.showModal();
+    }));
+    player.addEventListener('click', event => { if (event.target === player || event.target.closest('button')) player.close(); });
+    player.addEventListener('close', () => { frame.src = 'about:blank'; });
   }
 
   /* ---------- Galleries ----------
@@ -342,7 +388,7 @@
         if (active) picker.scrollTo({ left: link.offsetLeft - 40, behavior: still ? 'auto' : 'smooth' });
       });
     }), { rootMargin: '-35% 0px -60%' });
-    all('.collection').forEach(section => watch.observe(section));
+    all('.shelf').forEach(section => watch.observe(section));
   }
 
   /* ---------- A brand photo grows into its page ---------- */

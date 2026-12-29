@@ -24,7 +24,6 @@
       <a href="gallery.html">Gallery</a>
       <a href="graphic-design.html">Graphic Design</a>
       <a href="index.html#about">About</a>
-      <a href="harmatan.html">HARMATAN</a>
       <a href="index.html#contact">Contact</a>
     </nav>
     <button class="menu-button glass dim" type="button">Menu</button>
@@ -36,14 +35,13 @@
       <a href="gallery.html">Gallery</a>
       <a href="graphic-design.html">Graphic Design</a>
       <a href="index.html#about">About</a>
-      <a href="harmatan.html">HARMATAN</a>
       <a href="index.html#contact">Contact</a>
     </nav>
   </dialog>
 
   <main id="main">
-    <section class="cover" data-side="right">
-      <div class="cover-photo"><img src="images/web/greysole-4.webp" width="1500" height="1500" alt="Greysole selected work" fetchpriority="high"></div>
+    <section class="cover logo">
+      <div class="cover-photo glass" style="--pos:50%"><img src="images/web/greysole-4.webp" width="1500" height="1500" alt="Greysole selected work" fetchpriority="high"></div>
       <h1 style="--len:8">Greysole</h1>
       <div class="glass dim">
         <a href="index.html#brands">All brands</a>
@@ -51,35 +49,46 @@
       </div>
     </section>
 
-    <section class="stats g">
-      <div class="glass dim">
-        <div><strong>12.3K</strong><span>Followers · snapshot</span></div>
-        <div><strong>+3k</strong><span>Net followers gain</span></div>
-        <div><strong>236</strong><span>Instagram posts · snapshot</span></div>
+    <section class="center stats">
+      <div class="even">
+        <div class="glass dim rise"><strong>12.3K</strong><span>Followers · snapshot</span></div>
+        <div class="glass dim rise"><strong>+3k</strong><span>Net followers gain</span></div>
+        <div class="glass dim rise"><strong>236</strong><span>Instagram posts · snapshot</span></div>
       </div>
     </section>
 
-    <section class="story g">
-      <h2 class="rise">Fashion and <em>lifestyle, curated.</em></h2>
-      <p class="lead rise">Greysole began as a socks business selling quality socks, then grew into a clothing brand with hoodies, polos, and more. It is now working toward becoming a go-to hub for leading brands in Accra.</p>
-    </section>
-
-    <section class="role g">
-      <div class="slab">
-        <h2>My contribution.</h2>
-        <div>
+    <section class="center">
+      <div class="pair">
+        <div class="glass dim">
+          <h2>Fashion and <em>lifestyle, curated.</em></h2>
+          <p>Greysole began as a socks business selling quality socks, then grew into a clothing brand with hoodies, polos, and more. It is now working toward becoming a go-to hub for leading brands in Accra.</p>
+        </div>
+        <div class="slab">
+          <h2>My contribution.</h2>
           <p>I worked as Greysole’s content and social media manager, developing creative direction and creating and posting content. I later also managed the website, SEO, and blog writing.</p>
-          <a class="pill glass" href="https://www.instagram.com/thegreysole/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <div class="buttons"><a class="pill glass" href="https://www.instagram.com/thegreysole/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
         </div>
       </div>
     </section>
 
-    <section class="work g">
+    <section class="center work">
       <h2 class="rise">Selected <em>work</em></h2>
-      <div class="reels">
-        <div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DUlP6ILkb_v/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DUlP6ILkb_v/" target="_blank" rel="noopener noreferrer">Watch Greysole Reel 1 on Instagram</a></blockquote></div>
-        <div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DQ91--KADJQ/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DQ91--KADJQ/" target="_blank" rel="noopener noreferrer">Watch Greysole Reel 2 on Instagram</a></blockquote></div>
-        <div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DLu2xIcoiE2/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DLu2xIcoiE2/" target="_blank" rel="noopener noreferrer">Watch Greysole Reel 3 on Instagram</a></blockquote></div>
+      <div class="even reels">
+        <a class="reel glass" href="https://www.instagram.com/reel/DUlP6ILkb_v/" target="_blank" rel="noopener noreferrer">
+          <img src="images/web/reel-dulp6ilkb_v.webp" width="787" height="1400" alt="Greysole Reel 1" loading="lazy">
+          <span class="play glass"></span>
+          <span class="tag glass dim">Watch Reel 1</span>
+        </a>
+        <a class="reel glass" href="https://www.instagram.com/reel/DQ91--KADJQ/" target="_blank" rel="noopener noreferrer">
+          <img src="images/web/reel-dq91--kadjq.webp" width="640" height="1136" alt="Greysole Reel 2" loading="lazy">
+          <span class="play glass"></span>
+          <span class="tag glass dim">Watch Reel 2</span>
+        </a>
+        <a class="reel glass" href="https://www.instagram.com/reel/DLu2xIcoiE2/" target="_blank" rel="noopener noreferrer">
+          <img src="images/web/reel-dlu2xicoie2.webp" width="787" height="1400" alt="Greysole Reel 3" loading="lazy">
+          <span class="play glass"></span>
+          <span class="tag glass dim">Watch Reel 3</span>
+        </a>
       </div>
     </section>
 
@@ -91,7 +100,10 @@
   </main>
 
   <footer class="foot"><span>© Assavedo Jeffrey</span><a href="index.html#brands">All brands</a></footer>
-  <script async src="https://www.instagram.com/embed.js"></script>
+  <dialog class="player glass dim" aria-label="Reel">
+    <iframe title="Instagram Reel" allow="autoplay; encrypted-media; fullscreen"></iframe>
+    <div class="buttons"><a class="pill glass" target="_blank" rel="noopener noreferrer">Open on Instagram</a><button class="pill glass" type="button">Close</button></div>
+  </dialog>
   <script src="script.js?v=1" defer></script>
 </body>
 </html>

@@ -24,7 +24,6 @@
       <a href="gallery.html">Gallery</a>
       <a href="graphic-design.html">Graphic Design</a>
       <a href="index.html#about">About</a>
-      <a href="harmatan.html">HARMATAN</a>
       <a href="index.html#contact">Contact</a>
     </nav>
     <button class="menu-button glass dim" type="button">Menu</button>
@@ -36,14 +35,13 @@
       <a href="gallery.html">Gallery</a>
       <a href="graphic-design.html">Graphic Design</a>
       <a href="index.html#about">About</a>
-      <a href="harmatan.html">HARMATAN</a>
       <a href="index.html#contact">Contact</a>
     </nav>
   </dialog>
 
   <main id="main">
-    <section class="cover white" data-side="left">
-      <div class="cover-photo"><img src="images/web/matchame-logo.webp" width="700" height="700" alt="Matcháme selected work" fetchpriority="high"></div>
+    <section class="cover logo">
+      <div class="cover-photo glass" style="--pos:50%"><img src="images/web/matchame-logo.webp" width="700" height="700" alt="Matcháme selected work" fetchpriority="high"></div>
       <h1 style="--len:8">Matcháme</h1>
       <div class="glass dim">
         <a href="index.html#brands">All brands</a>
@@ -51,27 +49,38 @@
       </div>
     </section>
 
-    <section class="story g">
-      <h2 class="rise">Matcha, <em>made visual.</em></h2>
-      <p class="lead rise">Matcháme’s idea is simple: when Japan meets Africa. From the Gold Coast signature drink to beginner matcha masterclasses, the café is warm, calm and founder-led. I help bring that world to Instagram through Reels that feel personal, never like a conventional ad.</p>
-    </section>
-
-    <section class="role g">
-      <div class="slab">
-        <h2>My contribution.</h2>
-        <div>
-          <p>Through HARMATAN, I produce Matcháme’s monthly Instagram Reels: concepts, scripts, shoot direction, filming and editing, from founder stories and menu features to skits and POV reels.</p>
-          <a class="pill glass" href="https://www.instagram.com/matchamematchame/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <section class="center">
+      <div class="pair">
+        <div class="glass dim">
+          <h2>Matcha, <em>made visual.</em></h2>
+          <p>Matcháme’s idea is simple: when Japan meets Africa. From the Gold Coast signature drink to beginner matcha masterclasses, the café is warm, calm and founder-led. I help bring that world to Instagram through Reels that feel personal, never like a conventional ad.</p>
+        </div>
+        <div class="slab">
+          <h2>My contribution.</h2>
+          <p>I produce Matcháme’s monthly Instagram Reels: concepts, scripts, shoot direction, filming and editing, from founder stories and menu features to skits and POV reels.</p>
+          <div class="buttons"><a class="pill glass" href="https://www.instagram.com/matchamematchame/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
         </div>
       </div>
     </section>
 
-    <section class="work g">
+    <section class="center work">
       <h2 class="rise">Selected <em>work</em></h2>
-      <div class="reels">
-        <div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgiSH0HxBqP/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DgiSH0HxBqP/" target="_blank" rel="noopener noreferrer">Watch Matcháme Reel 1 on Instagram</a></blockquote></div>
-        <div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgfW4x5I29-/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DgfW4x5I29-/" target="_blank" rel="noopener noreferrer">Watch Matcháme Reel 2 on Instagram</a></blockquote></div>
-        <div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgr5scboa9G/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/Dgr5scboa9G/" target="_blank" rel="noopener noreferrer">Watch Matcháme Reel 3 on Instagram</a></blockquote></div>
+      <div class="even reels">
+        <a class="reel glass" href="https://www.instagram.com/reel/DgiSH0HxBqP/" target="_blank" rel="noopener noreferrer">
+          <img src="images/web/reel-dgish0hxbqp.webp" width="744" height="1322" alt="Matcháme Reel 1" loading="lazy">
+          <span class="play glass"></span>
+          <span class="tag glass dim">Watch Reel 1</span>
+        </a>
+        <a class="reel glass" href="https://www.instagram.com/reel/DgfW4x5I29-/" target="_blank" rel="noopener noreferrer">
+          <img src="images/web/reel-dgfw4x5i29-.webp" width="789" height="1400" alt="Matcháme Reel 2" loading="lazy">
+          <span class="play glass"></span>
+          <span class="tag glass dim">Watch Reel 2</span>
+        </a>
+        <a class="reel glass" href="https://www.instagram.com/reel/Dgr5scboa9G/" target="_blank" rel="noopener noreferrer">
+          <img src="images/web/reel-dgr5scboa9g.webp" width="785" height="1393" alt="Matcháme Reel 3" loading="lazy">
+          <span class="play glass"></span>
+          <span class="tag glass dim">Watch Reel 3</span>
+        </a>
       </div>
     </section>
 
@@ -83,7 +92,10 @@
   </main>
 
   <footer class="foot"><span>© Assavedo Jeffrey</span><a href="index.html#brands">All brands</a></footer>
-  <script async src="https://www.instagram.com/embed.js"></script>
+  <dialog class="player glass dim" aria-label="Reel">
+    <iframe title="Instagram Reel" allow="autoplay; encrypted-media; fullscreen"></iframe>
+    <div class="buttons"><a class="pill glass" target="_blank" rel="noopener noreferrer">Open on Instagram</a><button class="pill glass" type="button">Close</button></div>
+  </dialog>
   <script src="script.js?v=1" defer></script>
 </body>
 </html>
