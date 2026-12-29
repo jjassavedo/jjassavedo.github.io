@@ -49,8 +49,7 @@
       const value = css['border' + corner + 'Radius'];
       return Math.min(cap, value.includes('%') ? cap : parseFloat(value));
     });
-    const lens = el.classList.contains('lens');
-    const bezel = lens ? cap : Math.min(cap, 34);
+    const bezel = Math.min(cap, 34);
     const id = el.lensId || (el.lensId = 'glass-' + ++glassCount);
     if (!defs) {
       defs = document.createElementNS(svgNS, 'svg');
@@ -67,8 +66,8 @@
     const box = { x: 0, y: 0, width: w, height: h };
     const filter = make('filter', { id, ...box, filterUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, defs);
     make('feImage', { ...box, href: lensMap(w, h, radii, bezel), preserveAspectRatio: 'none', result: 'map' }, filter);
-    make('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: lens ? 78 : 74, xChannelSelector: 'R', yChannelSelector: 'G' }, filter);
-    el.style.backdropFilter = lens ? `url(#${id})` : `blur(5px) url(#${id}) saturate(165%)`;
+    make('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: 74, xChannelSelector: 'R', yChannelSelector: 'G' }, filter);
+    el.style.backdropFilter = `blur(5px) url(#${id}) saturate(165%)`;
   }
   if (canRefract) {
     let timer; const waiting = new Set();
@@ -77,7 +76,7 @@
       clearTimeout(timer);
       timer = setTimeout(() => { waiting.forEach(refract); waiting.clear(); }, 120);
     });
-    all('.lens, .quote, .dock, .name, .back, .brand .label').forEach(el => sizes.observe(el)); // over photos only: each one costs speed
+    all('.quote').forEach(el => sizes.observe(el)); // the only piece over a photo
   }
 
   /* ---------- Harmattan dust ---------- */
@@ -127,7 +126,7 @@
     if (mouse) addEventListener('pointermove', event => { px = event.clientX; py = event.clientY; }, { passive: true });
   }
 
-  /* ---------- Pointer light on glass, magnetic pills ---------- */
+  /* ---------- Light follows the pointer on glass ---------- */
   if (mouse) {
     all('.glass').forEach(el => el.addEventListener('pointermove', event => {
       const box = el.getBoundingClientRect();
@@ -135,6 +134,8 @@
       el.style.setProperty('--my', event.clientY - box.top + 'px');
     }));
   }
+
+  /* ---------- Buttons lean towards the pointer ---------- */
   if (mouse && !still) {
     all('.pill').forEach(pill => {
       pill.addEventListener('pointermove', event => {
@@ -145,27 +146,36 @@
     });
   }
 
-  /* ---------- Glass drop that follows the pointer over the hero ---------- */
-  const lens = document.querySelector('.lens');
-  if (lens && mouse && canRefract && !still) {
-    const hero = lens.parentElement;
-    let x = 0, y = 0, tx = 0, ty = 0, vx = 0, vy = 0, moving = false;
-    const step = () => {
-      vx = (vx + (tx - x) * .07) * .76; vy = (vy + (ty - y) * .07) * .76;
-      x += vx; y += vy;
-      const speed = Math.min(.22, Math.hypot(vx, vy) / 130), angle = Math.atan2(vy, vx);
-      lens.style.transform = `translate(${x - lens.offsetWidth / 2}px, ${y - lens.offsetHeight / 2}px) rotate(${angle}rad) scale(${1 + speed}, ${1 - speed}) rotate(${-angle}rad)`;
-      moving = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(vx) + Math.abs(vy) > .2;
-      if (moving) requestAnimationFrame(step);
+  /* ---------- Hero: the letters of the name duck away from the pointer ---------- */
+  const hero = document.querySelector('.hero');
+  if (hero && mouse && !still) {
+    const letters = all('h1 i', hero);
+    let spots = [], x = 0, y = 0, waiting = false;
+    const measure = () => {
+      spots = letters.map(letter => { letter.style.translate = letter.style.rotate = ''; const box = letter.getBoundingClientRect(); return [box.left + box.width / 2, box.top + box.height / 2]; });
     };
+    const duck = () => {
+      waiting = false;
+      letters.forEach((letter, index) => {
+        const dx = spots[index][0] - x, dy = spots[index][1] - y, near = Math.max(0, 1 - Math.hypot(dx, dy) / 210);
+        letter.style.translate = near ? `${dx * near * .16}px ${-near * 26}px` : '';
+        letter.style.rotate = near ? `${dx * near * .09}deg` : '';
+      });
+    };
+    hero.addEventListener('pointerenter', measure);
+    addEventListener('scroll', () => { spots = []; }, { passive: true });
     hero.addEventListener('pointermove', event => {
-      const box = hero.getBoundingClientRect();
-      tx = event.clientX - box.left; ty = event.clientY - box.top;
-      if (!lens.classList.contains('on')) { x = tx; y = ty; }
-      lens.classList.toggle('on', !event.target.closest('.quote'));
-      if (!moving) { moving = true; requestAnimationFrame(step); }
+      if (!spots.length) measure();
+      x = event.clientX; y = event.clientY;
+      if (!waiting) { waiting = true; requestAnimationFrame(duck); }
     });
-    hero.addEventListener('pointerleave', () => lens.classList.remove('on'));
+    hero.addEventListener('pointerleave', () => letters.forEach(letter => { letter.style.translate = letter.style.rotate = ''; }));
+  }
+
+  /* ---------- Phones have no hover: the brand card in the middle of the screen shows its colour ---------- */
+  if (!mouse) {
+    const middle = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('on', entry.isIntersecting)), { rootMargin: '-48% 0px -48%' });
+    all('.brand').forEach(card => middle.observe(card));
   }
 
   /* ---------- Coming back to a homepage section lands on that section ---------- */
@@ -297,7 +307,7 @@
     if (!still) setInterval(() => { if (!busy && visible) turn(1); }, 3200);
   }
 
-  /* ---------- Reels play in a glass window on the live site ---------- */
+  /* ---------- Reels play in a window on the live site ---------- */
   const player = document.querySelector('.player');
   if (player && location.hostname.endsWith('github.io')) {
     const frame = player.querySelector('iframe'), link = player.querySelector('a');
