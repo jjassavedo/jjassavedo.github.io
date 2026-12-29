@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&amp;family=Poppins:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top">
@@ -18,6 +18,7 @@
 
   <header class="bar">
     <a class="name glass dim" href="index.html">Assavedo Jeffrey</a>
+    <a class="back glass dim" href="index.html#brands" aria-label="Back to brands">Back <span>to brands</span></a>
     <nav class="dock glass dim" aria-label="Main navigation">
       <span class="blob" aria-hidden="true"></span>
       <a href="index.html#brands" aria-current="page">Brands</a>
@@ -44,7 +45,6 @@
       <div class="cover-photo" style="--pos:30%"><img class="haze" src="images/web/everpage-2.webp" width="1200" height="1500" alt="" fetchpriority="high"><img src="images/web/everpage-2.webp" width="1200" height="1500" alt="Everpages selected work" fetchpriority="high"></div>
       <h1 style="--len:9">Everpages</h1>
       <div class="glass dim">
-        <a href="index.html#brands">All brands</a>
         <p>A focused look at the performance behind Everpages’ Instagram advertising.</p>
       </div>
     </section>
@@ -78,18 +78,18 @@
     <section class="center work">
       <h2 class="rise">Selected <em>work</em></h2>
       <div class="even" data-prefix="everpage-" data-label="Everpages selected work">
-        <button class="piece" type="button" data-stem="everpage-1"><img src="images/web/everpage-1.webp" width="1200" height="1500" alt="Everpages selected work 1" loading="lazy"></button>
-        <button class="piece" type="button" data-stem="everpage-2"><img src="images/web/everpage-2.webp" width="1200" height="1500" alt="Everpages selected work 2" loading="lazy"></button>
-        <button class="piece" type="button" data-stem="everpage-3"><img src="images/web/everpage-3.webp" width="1200" height="1500" alt="Everpages selected work 3" loading="lazy"></button>
-        <button class="piece" type="button" data-stem="everpage-4"><img src="images/web/everpage-4.webp" width="1200" height="1500" alt="Everpages selected work 4" loading="lazy"></button>
-        <button class="piece" type="button" data-stem="everpage-5"><img src="images/web/everpage-5.webp" width="1200" height="1500" alt="Everpages selected work 5" loading="lazy"></button>
+        <button class="piece" type="button" data-stem="everpage-1"><img src="images/web/everpage-1.webp" width="1200" height="1500" alt="Everpages selected work 1" loading="lazy" decoding="async" srcset="images/web/small/everpage-1.webp 640w, images/web/everpage-1.webp 1200w" sizes="(max-width: 740px) 48vw, 32vw"></button>
+        <button class="piece" type="button" data-stem="everpage-2"><img src="images/web/everpage-2.webp" width="1200" height="1500" alt="Everpages selected work 2" loading="lazy" decoding="async" srcset="images/web/small/everpage-2.webp 640w, images/web/everpage-2.webp 1200w" sizes="(max-width: 740px) 48vw, 32vw"></button>
+        <button class="piece" type="button" data-stem="everpage-3"><img src="images/web/everpage-3.webp" width="1200" height="1500" alt="Everpages selected work 3" loading="lazy" decoding="async" srcset="images/web/small/everpage-3.webp 640w, images/web/everpage-3.webp 1200w" sizes="(max-width: 740px) 48vw, 32vw"></button>
+        <button class="piece" type="button" data-stem="everpage-4"><img src="images/web/everpage-4.webp" width="1200" height="1500" alt="Everpages selected work 4" loading="lazy" decoding="async" srcset="images/web/small/everpage-4.webp 640w, images/web/everpage-4.webp 1200w" sizes="(max-width: 740px) 48vw, 32vw"></button>
+        <button class="piece" type="button" data-stem="everpage-5"><img src="images/web/everpage-5.webp" width="1200" height="1500" alt="Everpages selected work 5" loading="lazy" decoding="async" srcset="images/web/small/everpage-5.webp 640w, images/web/everpage-5.webp 1200w" sizes="(max-width: 740px) 48vw, 32vw"></button>
       </div>
     </section>
 
     <a class="next" href="casestody.html" style="--len:9">
       <span>Next brand</span>
       <strong>CASESTODY</strong>
-      <img src="images/web/casestody-1.webp" width="1170" height="1450" alt="" loading="lazy">
+      <img src="images/web/casestody-1.webp" width="1170" height="1450" alt="" loading="lazy" decoding="async">
     </a>
   </main>
 
@@ -103,6 +103,6 @@
       <button type="button">Close</button>
     </div>
   </dialog>
-  <script src="script.js?v=1" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>

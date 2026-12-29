@@ -77,14 +77,14 @@
       clearTimeout(timer);
       timer = setTimeout(() => { waiting.forEach(refract); waiting.clear(); }, 120);
     });
-    all('.glass').forEach(el => sizes.observe(el));
+    all('.lens, .quote, .dock, .name, .back, .brand .label').forEach(el => sizes.observe(el)); // over photos only: each one costs speed
   }
 
   /* ---------- Harmattan dust ---------- */
   const canvas = document.querySelector('.room canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    let w, h, grains = [], px = -999, py = -999, lastScroll = scrollY, frame = 0;
+    let w, h, grains = [], px = -999, py = -999, lastScroll = scrollY, frame = 0, drawn = 0;
     const size = () => {
       const ratio = Math.min(devicePixelRatio || 1, 1.5);
       w = innerWidth; h = innerHeight;
@@ -97,6 +97,9 @@
       }));
     };
     const draw = time => {
+      if (!still && !document.hidden) frame = requestAnimationFrame(draw);
+      if (time - drawn < 30) return; // 30 frames a second is plenty for dust
+      drawn = time;
       ctx.clearRect(0, 0, w, h);
       const fall = (scrollY - lastScroll) * .16; lastScroll = scrollY;
       for (const g of grains) {
@@ -105,27 +108,26 @@
           const force = (1 - near / 150) * 1.6 / (near || 1);
           g.push += dx * force; g.lift += dy * force;
         }
-        g.push *= .94; g.lift *= .94;
-        g.x += g.z * .85 + g.push;
-        g.y += Math.sin(time / 1700 + g.x / 170) * .32 * g.z + g.lift - fall * g.z;
+        g.push *= .88; g.lift *= .88;
+        g.x += g.z * 1.7 + g.push * 2;
+        g.y += Math.sin(time / 1700 + g.x / 170) * .64 * g.z + g.lift * 2 - fall * g.z;
         if (g.x > w + 10) g.x = -10; else if (g.x < -10) g.x = w + 10;
         if (g.y > h + 10) g.y = -10; else if (g.y < -10) g.y = h + 10;
         ctx.fillStyle = `rgba(${g.colour},${.2 + g.z * .5})`;
         ctx.beginPath(); ctx.ellipse(g.x, g.y, 1.7 * g.z + .3, g.z + .25, 0, 0, 7); ctx.fill();
       }
-      if (!still && !document.hidden) frame = requestAnimationFrame(draw);
     };
     size(); frame = requestAnimationFrame(draw);
     let oldWidth = innerWidth;
     addEventListener('resize', () => {
       if (innerWidth === oldWidth && !mouse) return; // ignore phone address bars
-      oldWidth = innerWidth; size(); if (still) draw(0);
+      oldWidth = innerWidth; size(); if (still) draw(performance.now());
     });
     document.addEventListener('visibilitychange', () => { cancelAnimationFrame(frame); if (!document.hidden && !still) frame = requestAnimationFrame(draw); });
     if (mouse) addEventListener('pointermove', event => { px = event.clientX; py = event.clientY; }, { passive: true });
   }
 
-  /* ---------- Pointer light on glass and skills, tilt on cards, magnetic pills ---------- */
+  /* ---------- Pointer light on glass, magnetic pills ---------- */
   if (mouse) {
     all('.glass').forEach(el => el.addEventListener('pointermove', event => {
       const box = el.getBoundingClientRect();
@@ -134,15 +136,6 @@
     }));
   }
   if (mouse && !still) {
-    all('.brand').forEach(card => {
-      const shot = card.querySelector('.shot');
-      card.addEventListener('pointermove', event => {
-        const box = card.getBoundingClientRect();
-        shot.style.setProperty('--ry', ((event.clientX - box.left) / box.width - .5) * 9 + 'deg');
-        shot.style.setProperty('--rx', (.5 - (event.clientY - box.top) / box.height) * 9 + 'deg');
-      });
-      card.addEventListener('pointerleave', () => { shot.style.setProperty('--ry', '0deg'); shot.style.setProperty('--rx', '0deg'); });
-    });
     all('.pill').forEach(pill => {
       pill.addEventListener('pointermove', event => {
         const box = pill.getBoundingClientRect();
@@ -173,6 +166,16 @@
       if (!moving) { moving = true; requestAnimationFrame(step); }
     });
     hero.addEventListener('pointerleave', () => lens.classList.remove('on'));
+  }
+
+  /* ---------- Coming back to a homepage section lands on that section ---------- */
+  all('a[href^="index.html#"]').forEach(link => link.addEventListener('click', () => {
+    try { sessionStorage.setItem('section', link.hash); } catch {}
+  }));
+  if (document.querySelector('#home')) {
+    let wanted = location.hash;
+    try { wanted ||= sessionStorage.getItem('section'); sessionStorage.removeItem('section'); } catch {}
+    if (wanted && wanted !== '#top') document.getElementById(wanted.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }
 
   /* ---------- Navigation ---------- */
@@ -344,7 +347,7 @@
               piece.append(image);
               if (viewCounts[stem(name)]) {
                 const tag = document.createElement('span');
-                tag.className = 'tag glass dim'; tag.textContent = viewCounts[stem(name)] + ' views'; piece.append(tag);
+                tag.className = 'tag'; tag.textContent = viewCounts[stem(name)] + ' views'; piece.append(tag);
               }
               shelf.append(piece);
             });
@@ -360,7 +363,7 @@
     const show = index => {
       at = (index + set.length) % set.length;
       const source = set[at].querySelector('img');
-      image.src = source.currentSrc || source.src; image.alt = source.alt;
+      image.src = source.src; image.alt = source.alt;
       place.textContent = at + 1 + ' of ' + set.length;
     };
     document.addEventListener('click', event => {
