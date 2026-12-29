@@ -192,12 +192,12 @@
     }
     under = link;
   };
-  all('a', dock).forEach((link, n) => { // letters roll over on hover
+  all('a', dock).forEach((link, n) => { // letters wiggle on hover, see style.css
     const text = link.textContent, word = document.createElement('span');
     word.setAttribute('aria-hidden', 'true');
     [...text].forEach((letter, i) => {
       const b = document.createElement('b');
-      b.textContent = b.dataset.l = letter; b.style.setProperty('--i', i); word.append(b);
+      b.textContent = letter; b.style.setProperty('--i', i); word.append(b);
     });
     link.setAttribute('aria-label', text); link.style.setProperty('--n', n); link.replaceChildren(word);
   });
